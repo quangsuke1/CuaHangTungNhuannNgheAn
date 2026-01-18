@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sắm Lễ Đền Ông Hoàng Mười - Tiệm Tùng Nhuần</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* === 1. SỬA MÀU CHỮ THƯƠNG HIỆU === */
+        .brand { color: #ffd700 !important; font-weight: bold; font-size: 1.5rem; }
+
+        /* === 2. CSS CHO NÚT LIÊN HỆ NỔI === */
+        .floating-contact { position: fixed; bottom: 30px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; }
+        .btn-contact-float { width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s; background: white; }
+        .btn-contact-float:hover { transform: scale(1.1); }
+        .btn-zalo { border: 2px solid #0068ff; } .btn-zalo img { width: 35px; height: auto; }
+        .btn-mess { background: linear-gradient(to bottom right, #00C6FF, #0078FF); color: white; font-size: 30px; border: none; }
+        .btn-phone { background-color: #d32f2f; color: white; font-size: 25px; border: none; animation: phone-shake 1.5s infinite; }
+        @keyframes phone-shake { 0% { transform: rotate(0) scale(1) skew(1deg); } 10% { transform: rotate(-25deg) scale(1) skew(1deg); } 20% { transform: rotate(25deg) scale(1) skew(1deg); } 30% { transform: rotate(-25deg) scale(1) skew(1deg); } 40% { transform: rotate(25deg) scale(1) skew(1deg); } 50% { transform: rotate(0) scale(1) skew(1deg); } 100% { transform: rotate(0) scale(1) skew(1deg); } }
+
+        /* === 3. CSS GIAO DIỆN TỬ VI PRO === */
+        .tuvi-section { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); padding: 80px 20px; color: #fff; text-align: center; border-bottom: 4px solid #c6a664; }
+        .tuvi-container { max-width: 1000px; margin: 0 auto; }
+        .form-panel { background: rgba(30, 41, 59, 0.8); padding: 40px; border: 1px solid #334155; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; text-align: left; }
+        .form-group label { display: block; color: #94a3b8; font-size: 13px; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
+        .form-control { width: 100%; padding: 12px 15px; background: #020617; border: 1px solid #334155; color: #f1f5f9; border-radius: 8px; font-size: 15px; transition: 0.3s; }
+        .form-control:focus { outline: none; border-color: #c6a664; box-shadow: 0 0 0 3px rgba(198, 166, 100, 0.2); }
+        .btn-luan-giai { background: linear-gradient(135deg, #be123c 0%, #e11d48 100%); color: white; border: none; padding: 18px 50px; font-size: 16px; font-weight: bold; border-radius: 50px; cursor: pointer; margin-top: 40px; box-shadow: 0 10px 25px rgba(190, 18, 60, 0.4); transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-luan-giai:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(190, 18, 60, 0.6); }
+        .laso-result { display: none; background: #fff; border-radius: 12px; overflow: hidden; margin-top: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); text-align: left; animation: slideUp 0.8s ease; border: 2px solid #c6a664; }
+        .laso-header { background: #0f172a; padding: 25px; border-bottom: 4px solid #c6a664; display: flex; justify-content: space-between; align-items: center; }
+        .laso-title { color: #c6a664; font-family: 'Playfair Display', serif; font-size: 2rem; margin: 0; }
+        .laso-body { display: flex; flex-wrap: wrap; }
+        .laso-col-left { flex: 1; padding: 30px; background: #f1f5f9; border-right: 1px solid #cbd5e1; min-width: 320px; }
+        .laso-col-right { flex: 1; padding: 30px; background: #fff; min-width: 320px; }
+        .section-head { color: #0f172a; font-weight: bold; font-size: 18px; border-bottom: 2px solid #c6a664; display: inline-block; margin-bottom: 20px; padding-bottom: 5px; }
+        .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #cbd5e1; font-size: 15px; }
+        .info-label { color: #64748b; font-weight: 500; }
+        .info-val { color: #0f172a; font-weight: 700; }
+        .val-menh { color: #b91c1c; text-transform: uppercase; letter-spacing: 0.5px; }
+        .val-cuc { color: #15803d; }
+        .loi-binh { background: #fffbeb; border-left: 5px solid #d97706; padding: 25px; margin: 0; color: #451a03; line-height: 1.6; }
+        .cta-box { background: #1e293b; padding: 40px; text-align: center; }
+        
+        /* Hiệu ứng AI Loading */
+        .ai-thinking { font-style: italic; color: #c6a664; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr 1fr; } .col-span-mobile { grid-column: span 2; } .laso-header { flex-direction: column; text-align: center; gap: 10px; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">ĐỒ LỄ TÙNG NHUẦN</div>
+        <ul class="menu">
+            <li><a href="#ve-chung-toi">Về Chúng Tôi</a></li>
+            <li><a href="mam-le.html" style="color: #ffd700;">Các Mâm Lễ</a></li>
+            <li><a href="#lien-he">Chỉ Đường</a></li>
+            <li><a href="tel:0819115859" class="btn-contact"><i class="fas fa-phone"></i> 0819.115.859</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="overlay"></div>
+        <div class="hero-frame">
+            <div class="hero-text">
+                <p class="top-caption">Phục Vụ Tận Tâm - Uy Tín Hàng Đầu</p>
+                <h1>SẮM LỄ ĐỀN ÔNG HOÀNG MƯỜI <br> <span class="highlight">ĐỦ ĐẦY & TRANG TRỌNG</span></h1>
+                <p class="sub-caption">"Chuyên sớ điệp, vàng mã, mâm lễ chay mặn dâng Thánh"</p>
+                <div class="ornament">♦ ❖ ♦</div>
+                <div class="btn-group">
+                    <a href="mam-le.html" class="btn-main">Xem Mẫu Lễ</a>
+                    <a href="tel:0819115859" class="btn-outline">Gọi Đặt Trước</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="tuvi-section">
+        <div class="tuvi-container">
+            <h3 style="color: #c6a664; font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px;">TRA CỨU LÁ SỐ TỬ VI AI</h3>
+            <p style="color: #94a3b8; margin-bottom: 50px; font-size: 16px;">Sử dụng Trí tuệ nhân tạo (Google AI) để luận giải chi tiết vận hạn 2026</p>
+
+            <div id="form-nhap-lieu" class="form-panel">
+                <div class="form-grid">
+                    <div class="form-group col-span-mobile" style="grid-column: span 2;">
+                        <label>Họ tên khai sinh</label>
+                        <input type="text" id="hoTen" class="form-control" placeholder="Nhập họ và tên...">
+                    </div>
+                    <div class="form-group col-span-mobile" style="grid-column: span 2;">
+                        <label>Giới tính</label>
+                        <select id="gioiTinh" class="form-control"><option value="Nam">Nam giới</option><option value="Nu">Nữ giới</option></select>
+                    </div>
+                    <div class="form-group"><label>Ngày sinh</label><select id="ngaySinh" class="form-control"></select></div>
+                    <div class="form-group"><label>Tháng sinh</label><select id="thangSinh" class="form-control"></select></div>
+                    <div class="form-group"><label>Năm sinh</label><select id="namSinh" class="form-control"></select></div>
+                    <div class="form-group">
+                        <label>Giờ sinh</label>
+                        <select id="gioSinh" class="form-control">
+                            <option value="Ty">Tý (23h-01h)</option><option value="Suu">Sửu (01h-03h)</option>
+                            <option value="Dan">Dần (03h-05h)</option><option value="Mao">Mão (05h-07h)</option>
+                            <option value="Thin">Thìn (07h-09h)</option><option value="Ty2">Tỵ (09h-11h)</option>
+                            <option value="Ngo">Ngọ (11h-13h)</option><option value="Mui">Mùi (13h-15h)</option>
+                            <option value="Than">Thân (15h-17h)</option><option value="Dau">Dậu (17h-19h)</option>
+                            <option value="Tuat">Tuất (19h-21h)</option><option value="Hoi">Hợi (21h-23h)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Phút sinh</label><select id="phutSinh" class="form-control"></select></div>
+                    <div class="form-group"><label>Loại lịch</label><select id="loaiLich" class="form-control"><option value="Duong">Dương Lịch</option><option value="Am">Âm Lịch</option></select></div>
+                    <div class="form-group col-span-mobile" style="grid-column: span 2;">
+                        <label>Số điện thoại (Nhận lộc)</label>
+                        <input type="tel" id="soDienThoai" class="form-control" placeholder="Nhập SĐT của bạn...">
+                    </div>
+                </div>
+                <button onclick="callGeminiAI()" class="btn-luan-giai"><i class="fas fa-brain"></i> AI LUẬN GIẢI CHI TIẾT</button>
+            </div>
+
+            <div id="loading-screen" style="display: none; padding: 60px;">
+                <div class="spinner" style="width: 70px; height: 70px; border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #c6a664; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+                <h4 style="color: #c6a664; letter-spacing: 2px;">AI ĐANG KẾT NỐI TÂM LINH & LUẬN GIẢI...</h4>
+                <p class="ai-thinking" id="ai-thinking-text">Đang phân tích thiên bàn...</p>
+            </div>
+
+            <div id="ket-qua-card" class="laso-result">
+                <div class="laso-header">
+                    <div><h3 class="laso-title">THIÊN BÀN TỬ VI</h3><p style="color: #94a3b8; font-size: 14px; margin-top: 5px;">Luận giải bởi Google Gemini AI - Tiệm Tùng Nhuần</p></div>
+                    <div style="text-align: right;"><div style="color: #fff; font-weight: bold;">Đương số:</div><div id="res-name-top" style="color: #c6a664; font-size: 18px; text-transform: uppercase;">...</div></div>
+                </div>
+                <div class="laso-body">
+                    <div class="laso-col-left">
+                        <div class="section-head">THÔNG TIN</div>
+                        <div class="info-row"><span class="info-label">Họ tên:</span><span class="info-val" id="res-name">...</span></div>
+                        <div class="info-row"><span class="info-label">Năm sinh:</span><span class="info-val" id="res-year">...</span></div>
+                        <div class="info-row"><span class="info-label">Tuổi Âm:</span><span class="info-val" id="res-age">...</span></div>
+                        <div class="info-row"><span class="info-label">Giờ sinh:</span><span class="info-val" id="res-time">...</span></div>
+                        <div class="info-row"><span class="info-label">Âm Dương:</span><span class="info-val" id="res-amduong">...</span></div>
+                    </div>
+                    <div class="laso-col-right">
+                        <div class="section-head">THÔNG SỐ</div>
+                        <div class="info-row"><span class="info-label">Bản Mệnh:</span><span class="info-val val-menh" id="res-menh">...</span></div>
+                        <div class="info-row"><span class="info-label">Cục:</span><span class="info-val val-cuc" id="res-cuc">...</span></div>
+                        <div class="info-row"><span class="info-label">Chủ Mệnh:</span><span class="info-val" id="res-chumenh">...</span></div>
+                        <div class="info-row"><span class="info-label">Chủ Thân:</span><span class="info-val" id="res-chuthan">...</span></div>
+                        <div class="info-row"><span class="info-label">Sao Hạn 2026:</span><span class="info-val" id="res-han" style="color:#b91c1c;">...</span></div>
+                    </div>
+                </div>
+                
+                <div class="loi-binh">
+                    <strong style="color: #b45309; display: block; margin-bottom: 10px; font-size: 18px;"><i class="fas fa-robot"></i> LỜI PHÁN CỦA THẦY AI:</strong>
+                    <div id="res-comment" style="white-space: pre-line;">...</div>
+                </div>
+
+                <div class="cta-box">
+                    <p style="color: #94a3b8; font-size: 15px; margin-bottom: 20px;">Lá số đã được chuyển về Tiệm Tùng Nhuần để chuẩn bị sớ điệp</p>
+                    <button onclick="guiZalo()" style="background: linear-gradient(to right, #0068ff, #00C6FF); color: #fff; padding: 15px 40px; text-decoration: none; border: none; border-radius: 50px; font-weight: bold; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 5px 15px rgba(0, 104, 255, 0.4); cursor: pointer; font-size: 16px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/1200px-Icon_of_Zalo.svg.png" style="width: 25px;"> GỬI QUA ZALO TÙNG NHUẦN
+                    </button>
+                    <br><br>
+                    <button onclick="lamLai()" style="background: transparent; color: #64748b; border: 1px solid #334155; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 13px;">Tra cứu người khác</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ve-chung-toi" class="intro-card" style="display: flex; flex-direction: column; background-color: #ffffff; color: #333333;">
+        <div class="card-image" style="width: 100%; height: 450px; overflow: hidden;">
+            <img src="cong.jpg" alt="Cổng đền" onerror="this.src='https://via.placeholder.com/1000x500?text=Anh+Cua+Hang'" style="width: 100%; height: 100%; object-fit: cover;"> 
+        </div>
+
+        <div class="card-content" style="padding: 40px; border: 2px solid #FFD700; border-top: none; background: #131212;">
+            <h2 style="margin-top: 0;">Cửa Hàng Đồ Lễ Tùng Nhuần?</h2>
+            <p>Nằm ngay tại cửa đền, chúng tôi hiểu rõ các quy tắc, lề lối dâng hương để giúp gia chủ sửa soạn mâm lễ <b>Đúng - Đủ - Đẹp</b> nhất.</p>
+            <ul class="service-list">
+                <li>✌️ Chuyên sắm theo yêu cầu tại đền Ông Hoàng</li>
+                <li>➡️ Nhận đặt xôi gà, lễ chay, lễ mặn.</li>
+                <li>➡️ Nhận sắp và dâng lễ theo yêu cầu.</li>
+                <li>➡️ Nhận đặt cung hầu đồng.</li>
+                <li>🏵️🏵️🏵️ Chuyên vàng mã Ông Mười, tam, tứ phủ, ngựa, voi, thuyền….</li>
+                <li>🏵️🏵️🏵️ Dâng lễ hộ, viết sớ, kêu cầu cho các tín chủ ở xa không về dâng lễ được</li>
+                <li>- Phục vụ toàn thời gian 👉 Có xe điện 🛺 chở khách và lễ vào tận đền</li>
+                <li>❇️♻️ Có Thầy kêu cầu tận tâm, chu đáo.</li>
+                <li>❇️♻️ Giá cả hợp lý, phục vụ hướng dẫn nhiệt tình.</li>
+                <li>✳️✳️ Quý khách liên hệ viết sớ, sắp lễ trước để sớ viết cẩn thận và mâm lễ được chu đáo, lễ được dâng vị trí trang trọng nhất.</li>
+                <li>✅ Sắp lễ theo yêu cầu (Lễ mặn, lễ chay, trả nợ tào quan...).</li>
+                <li>✅ Vàng mã, ngựa, nón hài đẹp, giá gốc tại xưởng.</li>
+                <li>✅ Hỗ trợ bê lễ vào tận ban thờ.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="spiritual-services">
+        <div class="section-title"><h3>Dịch Vụ Tâm Linh</h3><p>Khi bạn đủ thành tâm, mọi điều tốt đẹp luôn hướng về chính bạn</p></div>
+        <div class="service-grid">
+            <div class="service-card"><div class="s-img"><img src="cau-an.jpg" alt="Cầu An"></div><div class="s-icon-circle"><i class="fas fa-hand-holding-heart"></i></div><div class="s-content"><h4>Cầu An Gia Đình</h4><p>Cầu cho gia đình bình an.</p><a href="tel:0819115859" class="s-link">Tìm hiểu thêm &rarr;</a></div></div>
+            <div class="service-card"><div class="s-img"><img src="cau-tai.jpg" alt="Cầu Tài Lộc"></div><div class="s-icon-circle"><i class="fas fa-coins"></i></div><div class="s-content"><h4>Cầu Tài Lộc</h4><p>Khấn vái cho công việc thuận lợi.</p><a href="tel:0819115859" class="s-link">Tìm hiểu thêm &rarr;</a></div></div>
+            <div class="service-card"><div class="s-img"><img src="cau-khoe.jpg" alt="Cầu Sức Khỏe"></div><div class="s-icon-circle"><i class="fas fa-heartbeat"></i></div><div class="s-content"><h4>Cầu Sức Khỏe</h4><p>Cầu cho sức khỏe dồi dào.</p><a href="tel:0819115859" class="s-link">Tìm hiểu thêm &rarr;</a></div></div>
+            <div class="service-card"><div class="s-img"><img src="cau-hoc.jpg" alt="Cầu Học Hành"></div><div class="s-icon-circle"><i class="fas fa-user-graduate"></i></div><div class="s-content"><h4>Cầu Học Hành</h4><p>Cầu cho thi cử đỗ đạt.</p><a href="tel:0819115859" class="s-link">Tìm hiểu thêm &rarr;</a></div></div>
+        </div>
+    </section>
+
+    <footer id="lien-he" style="margin-top: 50px;">
+        <h3>TIỆM ĐỒ LỄ TÙNG NHUẦN</h3>
+        <p>📍 Địa chỉ: Cổng Đền Ông Hoàng Mười</p>
+        <p>📞 Điện thoại: <b>0819.115.859</b></p>
+    </footer>
+
+    <div class="floating-contact">
+        <a href="https://zalo.me/0819115859" target="_blank" class="btn-contact-float btn-zalo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/1200px-Icon_of_Zalo.svg.png"></a>
+        <a href="https://www.facebook.com/profile.php?id=61553106810519" target="_blank" class="btn-contact-float btn-mess"><i class="fab fa-facebook-messenger"></i></a>
+        <a href="tel:0819115859" class="btn-contact-float btn-phone"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <div id="toast-notification" style="position: fixed; bottom: 100px; left: 20px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px; z-index: 9990; transform: translateX(-200%); transition: transform 0.5s ease; border-left: 5px solid #FFD700; max-width: 320px;">
+        <div style="width: 45px; height: 45px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #eee;">
+            <img src="" id="toast-img" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div>
+            <h5 id="toast-name" style="margin: 0; color: #0f3d3e; font-size: 14px; font-weight: bold;">Khách hàng</h5>
+            <p id="toast-action" style="margin: 2px 0 0; color: #555; font-size: 12px;">Vừa đặt bộ Lễ Mặn</p>
+            <span id="toast-time" style="font-size: 11px; color: #999;">Vừa xong</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // KEY CỦA BẠN ĐÃ ĐƯỢC ĐIỀN Ở ĐÂY
+        const GOOGLE_API_KEY = "AIzaSyArwbNA-_45duNm1AXrkDNiiIy8Fjye0B8"; 
+        // ============================================
+
+        window.onload = function() {
+            const day = document.getElementById('ngaySinh');
+            const month = document.getElementById('thangSinh');
+            const year = document.getElementById('namSinh');
+            const min = document.getElementById('phutSinh');
+            for(let i=1; i<=31; i++) day.options.add(new Option(i, i));
+            for(let i=1; i<=12; i++) month.options.add(new Option("Tháng " + i, i));
+            for(let i=2025; i>=1950; i--) year.options.add(new Option(i, i));
+            for(let i=0; i<60; i++) { let val = i < 10 ? "0" + i : i; min.options.add(new Option(val + " phút", val)); }
+        };
+
+        // Hàm tính thông số Thiên Bàn (Logic hỗ trợ để bảng hiện thông số chuyên nghiệp)
+        function getThongSoThienBan(nam, ten) {
+            const CAN = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+            const CHI = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
+            const listMenh = ["Hải Trung Kim", "Lư Trung Hỏa", "Đại Lâm Mộc", "Lộ Bàng Thổ", "Giản Hạ Thủy", "Sơn Đầu Hỏa", "Bạch Lạp Kim", "Dương Liễu Mộc", "Tuyền Trung Thủy", "Ốc Thượng Thổ", "Tích Lịch Hỏa", "Tùng Bách Mộc", "Trường Lưu Thủy", "Sa Trung Kim", "Sơn Hạ Hỏa", "Bình Địa Mộc", "Bích Thượng Thổ", "Kim Bạch Kim", "Phúc Đăng Hỏa", "Thiên Hà Thủy", "Đại Trạch Thổ", "Thoa Xuyến Kim", "Tang Đố Mộc", "Đại Khê Thủy", "Sa Trung Thổ", "Thiên Thượng Hỏa", "Thạch Lựu Mộc", "Đại Hải Thủy"];
+            const SAO_CHU_MENH = ["Tham Lang", "Cự Môn", "Lộc Tồn", "Văn Xương", "Liêm Trinh", "Vũ Khúc", "Phá Quân", "Tử Vi"];
+            
+            const can = CAN[nam % 10];
+            const chi = CHI[nam % 12];
+            const tuoi = can + " " + chi;
+            // Tính mệnh tương đối chính xác (đơn giản hóa)
+            const menh = listMenh[(nam - 1924) % listMenh.length] || "Hải Trung Kim";
+            const seed = nam + ten.length;
+            
+            return {
+                canChi: tuoi,
+                menh: menh,
+                cuc: ["Thủy Nhị Cục", "Mộc Tam Cục", "Kim Tứ Cục", "Thổ Ngũ Cục", "Hỏa Lục Cục"][seed % 5],
+                chuMenh: SAO_CHU_MENH[seed % SAO_CHU_MENH.length],
+                chuThan: ["Hỏa Tinh", "Linh Tinh", "Thiên Khôi", "Thiên Việt"][seed % 4],
+                han: (seed % 2 == 0) ? "Thái Bạch (Hao tiền)" : "La Hầu (Thị phi)"
+            };
+        }
+
+        async function callGeminiAI() {
+            const ten = document.getElementById('hoTen').value;
+            const sdt = document.getElementById('soDienThoai').value;
+            const nam = parseInt(document.getElementById('namSinh').value);
+            const gio = document.getElementById('gioSinh').value;
+            const gioiTinh = document.getElementById('gioiTinh').value;
+
+            if(!ten || isNaN(nam) || !sdt) { alert("Vui lòng nhập đủ thông tin!"); return; }
+
+            // 1. Hiện màn hình chờ
+            document.getElementById('form-nhap-lieu').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'block';
+            
+            // 2. Tính toán thông số để điền vào bảng
+            const thongSo = getThongSoThienBan(nam, ten);
+            
+            document.getElementById('res-name-top').innerText = ten;
+            document.getElementById('res-name').innerText = ten.toUpperCase();
+            document.getElementById('res-year').innerText = nam + " (" + thongSo.canChi + ")";
+            document.getElementById('res-age').innerText = (2026 - nam) + " tuổi";
+            document.getElementById('res-time').innerText = gio;
+            document.getElementById('res-amduong').innerText = (nam%2==0?"Dương ":"Âm ") + gioiTinh;
+            document.getElementById('res-menh').innerText = thongSo.menh;
+            document.getElementById('res-cuc').innerText = thongSo.cuc;
+            document.getElementById('res-chumenh').innerText = thongSo.chuMenh;
+            document.getElementById('res-chuthan').innerText = thongSo.chuThan;
+            document.getElementById('res-han').innerText = thongSo.han;
+
+            // 3. GỌI GEMINI AI ĐỂ VIẾT LỜI BÌNH (REAL TIME)
+            const prompt = `
+                Đóng vai thầy tử vi cao tay tại Đền Ông Hoàng Mười.
+                Luận giải vận hạn năm 2026 cho tín chủ: ${ten}, ${gioiTinh}, sinh năm ${nam} (${thongSo.canChi}), Mệnh ${thongSo.menh}.
+                Yêu cầu:
+                - Viết khoảng 120 chữ.
+                - Giọng văn: Trang nghiêm, huyền bí, thành tâm.
+                - Nội dung: Phán về tính cách theo mệnh, dự báo tài lộc/gia đạo năm nay.
+                - Lời khuyên: Nhắc khéo việc nên về Đền Ông Hoàng Mười dâng sớ giải hạn hoặc lễ tạ để được che chở.
+                - Không dùng Markdown, không dùng dấu hoa thị (*).
+            `;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GOOGLE_API_KEY}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.error) throw new Error(data.error.message);
+                
+                const aiReply = data.candidates[0].content.parts[0].text;
+                document.getElementById('res-comment').innerText = aiReply;
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById('res-comment').innerText = "Thầy đang bận kết nối thiên cơ. Tuy nhiên, lá số này cho thấy gia chủ có căn quả, nên sớm về đền Ông Hoàng Mười dâng hương để mọi sự hanh thông.";
+            }
+
+            document.getElementById('loading-screen').style.display = 'none';
+            document.getElementById('ket-qua-card').style.display = 'block';
+        }
+
+        // HÀM GỬI ZALO (TỰ ĐỘNG COPY)
+        function guiZalo() {
+            const ten = document.getElementById('res-name').innerText;
+            const nam = document.getElementById('res-year').innerText;
+            const menh = document.getElementById('res-menh').innerText;
+            const loiBinh = document.getElementById('res-comment').innerText;
+
+            const noiDung = `Gửi Tiệm Tùng Nhuần, tôi muốn dâng sớ cầu an cho lá số này:\n\n- Họ tên: ${ten}\n- Năm sinh: ${nam}\n- Mệnh: ${menh}\n\n*LỜI PHÁN:*\n${loiBinh}`;
+
+            navigator.clipboard.writeText(noiDung).then(() => {
+                alert("Đã COPY nội dung lá số! Hệ thống sẽ chuyển sang Zalo, bạn hãy ấn DÁN (PASTE) để gửi cho Tiệm nhé.");
+                window.open("https://zalo.me/0819115859", "_blank");
+            });
+        }
+
+        function lamLai() {
+            document.getElementById('ket-qua-card').style.display = 'none';
+            document.getElementById('form-nhap-lieu').style.display = 'block';
+        }
+
+       // --- CODE CHIM MỒI (SIÊU RANDOM - REAL DATA) ---
+        const hoList = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý"];
+        const tenList = ["Hùng", "Dũng", "Tuấn", "Minh", "Hiếu", "Thành", "Đạt", "Hải", "Phong", "Lan", "Mai", "Hương", "Thảo", "Trang", "Huyền", "Ngọc", "Quyên", "Phương", "Hạnh"];
+        
+        // Danh sách hành động THẬT (Lấy từ web bạn gửi)
+        const hanhDongList = [
+            "vừa đặt Lễ Mặn Xôi Gà - Mã Ngựa", 
+            "đang xem Lễ Dâng Cung Chính & Lăng Mộ", 
+            "vừa đặt Lễ Đầy Đủ Dâng 13 Ban Thờ", 
+            "đang xem Lễ Dâng Đại Diện Ông Hoàng Mười",
+            "vừa đặt Lễ Đầy Đủ Vàng Mã Ngựa Dâng Ông", 
+            "đang xem Bản Hội Dâng Ngựa Cầu Tài Lộc", 
+            "vừa nhắn tin nhờ viết Sớ Cầu An", 
+            "đang xem Lễ Tạ Cuối Năm",
+            "vừa gọi điện nhờ sắp lễ 500k"
+        ];
+
+        const toast = document.getElementById('toast-notification');
+        const tName = document.getElementById('toast-name');
+        const tAction = document.getElementById('toast-action');
+        const tImg = document.getElementById('toast-img');
+
+        function showToast() {
+            // Random dữ liệu
+            const ho = hoList[Math.floor(Math.random() * hoList.length)];
+            const ten = tenList[Math.floor(Math.random() * tenList.length)];
+            const hanhDong = hanhDongList[Math.floor(Math.random() * hanhDongList.length)];
+            
+            // Gán dữ liệu (Chỉ hiện Tên - Không hiện Tỉnh nữa)
+            tName.textContent = `${ho} ${ten}`;
+            tAction.textContent = hanhDong;
+            
+            // Tạo Avatar theo tên (Dùng dịch vụ ui-avatars.com cho đẹp và không lỗi)
+            tImg.src = `https://ui-avatars.com/api/?name=${ten}&background=random&color=fff&size=128`;
+
+            // Hiệu ứng hiện ra
+            toast.style.transform = "translateX(0)";
+
+            // Ẩn đi sau 4s
+            setTimeout(() => {
+                toast.style.transform = "translateX(-200%)";
+            }, 4000);
+        }
+
+        // Chạy lần đầu sau 3s, sau đó lặp lại mỗi 12s
+        setTimeout(showToast, 6000);
+        setInterval(showToast, 12000);
+    </script>
+</body>
+</html>
